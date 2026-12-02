@@ -1,7 +1,7 @@
 {
   "$schema": "/api/schema.json",
   "api_version": "1",
-  "last_updated": "2026-09-29",
+  "last_updated": "2026-12-02",
   "count": 171,
   "tickers": [
     {
@@ -848,16 +848,16 @@
       "ticker": "FIGR",
       "company": "Figure Technology Solutions",
       "sector": "Financials",
-      "industry": "Blockchain Capital Marketplace / Consumer Lending",
+      "industry": "Blockchain Capital Marketplace / Consumer and Small-Business Lending",
       "rating": "SPEC. BUY",
-      "price": 29.33,
-      "market_cap": "$6.6B",
-      "last_updated": "2026-09-29",
+      "price": 27.61,
+      "market_cap": "$6.2B",
+      "last_updated": "2026-12-02",
       "deep_dive_url": "/deep-dives/FIGR/",
       "api_url": "/api/FIGR.json",
       "theme": "Fintech & Digital Payments",
       "sub_theme": "Consumer Finance",
-      "price_date": "2026-09-28"
+      "price_date": "2026-12-01"
     },
     {
       "ticker": "FLNC",

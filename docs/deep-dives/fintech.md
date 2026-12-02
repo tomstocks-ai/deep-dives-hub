@@ -12,7 +12,7 @@ title: Fintech & Digital Payments
 
 | Ticker | Company | Rating | Last Updated | Full DD |
 |--------|---------|--------|--------------|---------|
-| <tv-ticker-tag symbol="NASDAQ:FIGR" hide-background></tv-ticker-tag> | Figure Technology Solutions | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-09-29 | [:material-file-document: Read](FIGR.md) |
+| <tv-ticker-tag symbol="NASDAQ:FIGR" hide-background></tv-ticker-tag> | Figure Technology Solutions | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-12-02 | [:material-file-document: Read](FIGR.md) |
 | <tv-ticker-tag symbol="NYSE:CRCL" hide-background></tv-ticker-tag> | Circle Internet Group, Inc. | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-09-29 | [:material-file-document: Read](CRCL.md) |
 | <tv-ticker-tag symbol="NASDAQ:PURR" hide-background></tv-ticker-tag> | Hyperliquid Strategies Inc. | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-06-03 | [:material-file-document: Read](PURR.md) |
 | <tv-ticker-tag symbol="NYSE:BMNR" hide-background></tv-ticker-tag> | Bitmine Immersion Technologies, Inc. | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-06-20 | [:material-file-document: Read](BMNR.md) |
@@ -157,9 +157,9 @@ Block runs two linked networks — Square for merchants and Cash App for consume
 
 **FIGR — Figure Technology Solutions · <span class="rating-spec-buy">SPEC. BUY</span>**
 
-Figure runs a blockchain-native capital marketplace for consumer credit: partners originate home equity, SMB, auto and DSCR loans on its system and sell them to institutional buyers through Figure Connect, which carried 65% of Q2 2026 volume. Q2 2026 marketplace volume hit \$4.3B (+132% y/y) on \$218M adjusted net revenue (+95%), \$87M of GAAP net income and a 54.6% adjusted EBITDA margin, and the \$590M Kiavi acquisition closed on 2026-09-01 with guided ~\$100M of annual EBITDA. Despite that, the stock is ~62% below its January 2026 high of \$78 after a short-seller report questioned the technology positioning, leaving it at ~18x consensus FY2027 EPS against a \$52.88 sell-side target. The primary risk is that credibility overhang proving justified, compounded by HELOC concentration and a take rate structurally compressing toward the low end of the 3.5%–4.0% band as Figure Connect mix rises.
+Figure runs a blockchain-native capital marketplace for consumer and small-business credit: partners originate home equity, first-lien, RTL, DSCR, SMB and auto loans on its system and distribute them to institutional buyers through Figure Connect, which carried 72% of standalone Q3 2026 volume. Q3 2026 marketplace volume hit \$5.8B (+135% y/y, +107% excluding Kiavi) on \$287M net revenue (+84%), \$164M adjusted EBITDA (+91%) at a 57.7% margin, and a 3.9% gross take rate that Q4 guidance cuts to 3.1%–3.4%, with the \$590M Kiavi acquisition closed on 2026-09-01 contributing \$677M of volume and \$30M of its \$35M run-rate synergies already actioned. The stock is \$27.61, ~65% below its January 2026 high of \$78.00 and –32% year to date, at ~17x consensus FY2026 non-GAAP EPS against a \$44.91 sell-side average, and the board doubled the repurchase authorization to \$400M (~7% of the \$6.2B market cap) on 2026-11-10 after the original \$200M went completely unused. The core risk is that revenue per dollar of volume keeps compressing — gain on sale fell 7.8% y/y on 135% volume growth — while \$18M–\$23M of quarterly Kiavi costs, ~\$1.74B of debt including 8.500% notes, ~17% award dilution and insider selling into the recovery keep the multiple pinned.
 
-**Bull:** \$55–\$65 · **Base:** \$40–\$46 · **Bear:** \$20–\$25
+**Bull:** \$50–\$60 · **Base:** \$34–\$40 · **Bear:** \$18–\$23
 
 [:material-arrow-right: Full Deep Dive](FIGR.md)
 
