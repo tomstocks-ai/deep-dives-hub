@@ -7,7 +7,6 @@ hide:
 ---
 
 <div class="back-nav" markdown>
-[:material-table: Back to Tables](../table.md){ .back-btn }
 [:material-home: Back to Summary](../index.md){ .back-btn }
 </div>
 

@@ -196,7 +196,6 @@ When you add a new deep dive:
 1. Create `docs/deep-dives/<TICKER>.md` (full deep dive — use `.templates/TEMPLATE-deep-dive.md`)
 2. Create `docs/api/<TICKER>.json` (structured data — use `.templates/TEMPLATE-api.json`)
 3. Add a gist + table row to the correct thematic page (`docs/deep-dives/<theme>.md`)
-4. Add a table row to `docs/table.md`
-5. Update `docs/api/tickers.json` to include the new entry
-6. Run `python3 helpers/validate_deep_dive.py docs/deep-dives/<TICKER>.md`
-7. Push to `master` — CI rebuilds and deploys automatically
+4. Update `docs/api/tickers.json` to include the new entry
+5. Run `python3 helpers/validate_deep_dive.py docs/deep-dives/<TICKER>.md`
+6. Push to `master` — CI rebuilds and deploys automatically

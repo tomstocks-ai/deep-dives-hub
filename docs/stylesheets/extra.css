@@ -57,7 +57,7 @@
 .back-link:hover { opacity: 1; }
 
 /* Back-nav button row on thematic pages
-   ("Back to Tables" + "Back to Home"). */
+   ("Back to Summary"). */
 .back-nav {
   display: flex;
   flex-wrap: wrap;

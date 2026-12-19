@@ -5,14 +5,12 @@ The per-ticker files ``docs/api/{TICKER}.json`` are the single source of
 truth. Everything mechanical is (re)generated from them:
 
   1. ``docs/api/tickers.json``      — fully generated master index
-  2. ``docs/table.md``              — master table and the live-prices
-                                      widget, generated between markers
-  3. thematic pages                 — summary-table rows and the mechanical
+  2. thematic pages                 — summary-table rows and the mechanical
                                       parts of each gist (rating span,
                                       Bull/Base/Bear line) are rewritten
                                       in place; prose and ticker membership
                                       are left untouched
-  4. ticker/theme counters          — in docs/index.md and docs/api-docs.md
+  3. ticker/theme counters          — in docs/index.md and docs/api-docs.md
 
 Usage:
     python3 helpers/build_derived.py           # rewrite derived files
@@ -23,9 +21,9 @@ Design notes:
   * Ticker membership of a thematic page is an editorial decision. It is
     inferred from the gists present on the page and never changed here —
     adding a ticker to a theme means adding its gist.
-  * A ticker appears in tickers.json / table.md iff docs/api/{T}.json
-    exists. A gist or table row without a JSON file is preserved as-is and
-    reported as a warning (tests/test_consistency.py tracks these).
+  * A ticker appears in tickers.json iff docs/api/{T}.json exists. A gist
+    or table row without a JSON file is preserved as-is and reported as a
+    warning (tests/test_consistency.py tracks these).
   * Output is deterministic: no timestamps are invented. The top-level
     ``last_updated`` of tickers.json is the max of the per-ticker values.
 """
@@ -42,12 +40,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 API_DIR = ROOT / "docs" / "api"
 DD_DIR = ROOT / "docs" / "deep-dives"
-TABLE_MD = ROOT / "docs" / "table.md"
 COUNTER_FILES = [ROOT / "docs" / "index.md", ROOT / "docs" / "api-docs.md",
                  ROOT / "README.md", ROOT / "deep_dives_mcp" / "README.md"]
-
-BEGIN = "<!-- BEGIN GENERATED: {name} — do not edit, run helpers/build_derived.py -->"
-END = "<!-- END GENERATED: {name} -->"
 
 # --- presentation config ----------------------------------------------------
 
@@ -87,65 +81,6 @@ EXCHANGE_TV = {
     "KRX": "KRX",
 }
 
-# sub_theme -> (badge label, css class). Classes must exist in
-# docs/stylesheets/extra.css. Unmapped sub-themes fall back to the badge of
-# the thematic page the ticker's gist lives on.
-SUBTHEME_BADGE = {
-    "AI Compute": ("Semiconductors", "badge-semi"),
-    "Analog / Power": ("Semiconductors", "badge-semi"),
-    "Imaging & Sensing": ("Semiconductors", "badge-semi"),
-    "Memory & Storage": ("Memory & Storage", "badge-memory"),
-    "Semiconductor Equipment": ("Semi Equipment", "badge-semi-equip"),
-    "Photonics & Optical Interconnects": ("Photonics", "badge-photonics"),
-    "Networking & Connectivity": ("Networking", "badge-networking"),
-    "Data Center Infrastructure": ("DC Infra", "badge-dc-infra"),
-    "Electrical Contractors": ("DC Infra", "badge-dc-infra"),
-    "Servers & Systems": ("DC Infra", "badge-dc-infra"),
-    "AI / HPC Operators": ("DC & HPC", "badge-dc-hpc"),
-    "Cloud Storage / Data Infrastructure": ("Cloud & Software", "badge-cloud"),
-    "Cloud & Enterprise Software": ("Software", "badge-cloud"),
-    "Game Engines & Marketing": ("Cloud & Software", "badge-cloud"),
-    "Enterprise Software": ("Software", "badge-cloud"),
-    "Data & Analytics": ("Cloud & Software", "badge-cloud"),
-    "UX": ("Cloud & Software", "badge-cloud"),
-    "Cybersecurity": ("Cybersecurity", "badge-cyber"),
-    "Robotics & Automation": ("Robotics", "badge-robotics"),
-    "Solid-State Batteries": ("Grid & Power", "badge-grid"),
-    "Marine & Wave Energy": ("Grid & Power", "badge-grid"),
-    "Grid-Scale Energy Storage": ("Grid & Power", "badge-grid"),
-    "Grid-Scale Energy Storage / Grid & Power": ("Grid & Power", "badge-grid"),
-    "Fuel Cells": ("Grid & Power", "badge-grid"),
-    "Solar": ("Grid & Power", "badge-grid"),
-    "Natural Gas & AI Power Demand": ("Grid & Power", "badge-grid"),
-    "Reactor Developers": ("Nuclear", "badge-nuclear"),
-    "Enrichment": ("Nuclear", "badge-nuclear"),
-    "Enrichment / Fuel Cycle": ("Nuclear", "badge-nuclear"),
-    "Nuclear Services": ("Nuclear", "badge-nuclear"),
-    "Uranium & Nuclear Fuel": ("Minerals", "badge-minerals"),
-    "Specialty Metals": ("Nuclear", "badge-nuclear"),
-    "Specialty Metals (Silver)": ("Minerals", "badge-minerals"),
-    "Rare Earths / Specialty Metals": ("Minerals", "badge-minerals"),
-    "Copper": ("Minerals", "badge-minerals"),
-    "Gold": ("Minerals", "badge-minerals"),
-    "Rare Earths": ("Minerals", "badge-minerals"),
-    "Graphite / Battery Materials": ("Minerals", "badge-minerals"),
-    "Stablecoins / Crypto Finance": ("Fintech", "badge-fintech"),
-    "Brokerage / Trading": ("Fintech", "badge-fintech"),
-    "Payments / Digital Banking": ("Fintech", "badge-fintech"),
-    "Banking / Diversified Financials": ("Fintech", "badge-fintech"),
-    "Consumer Finance": ("Fintech", "badge-fintech"),
-    "Satellite Connectivity": ("Space", "badge-space"),
-    "Launch Vehicles": ("Space", "badge-space"),
-    "Geospatial Intelligence": ("Space", "badge-space"),
-    "Satellite Connectivity / Geospatial Intelligence": ("Space", "badge-space"),
-    "Lunar / Deep Space": ("Space", "badge-space"),
-    "Prime Contractors": ("Defense", "badge-defense"),
-    "Telehealth & Digital Health": ("Biotech & Health", "badge-health"),
-    "Medical Devices": ("Biotech & Health", "badge-health"),
-    "Precision Medicine & Diagnostics": ("Biotech & Health", "badge-health"),
-    "Pure Plays": ("Quantum", "badge-quantum"),
-}
-
 TICKER_ENTRY_FIELDS = [
     "ticker", "company", "sector", "industry", "rating", "price",
     "market_cap", "last_updated", "deep_dive_url", "api_url",
@@ -154,9 +89,7 @@ TICKER_ENTRY_FIELDS = [
 
 GIST_HEADER_RE = re.compile(r"^\*\*([A-Z0-9]{1,7}) — .*\*\*\s*$", re.M)
 TARGETS_LINE_RE = re.compile(r"^\*\*Bull:\*\* .*\*\*Bear:\*\* .*$", re.M)
-SUMMARY_HEADER_RE = re.compile(r"^\|\s*Ticker\s*\|\s*Company\s*\|", re.M)
 ROW_TICKER_RE = re.compile(r'symbol="[^":]+:([A-Z0-9]{1,7})"')
-PRICES_WIDGET_RE = re.compile(r"^<tv-market-data\b", re.M)
 
 
 class Reporter:
@@ -223,21 +156,6 @@ def tv_symbol(d: dict, rep: Reporter) -> str:
     return f"{prefix}:{d['ticker']}"
 
 
-def badge(d: dict, member: dict[str, str], rep: Reporter) -> tuple[str, str]:
-    sub = d.get("sub_theme")
-    if sub in SUBTHEME_BADGE:
-        return SUBTHEME_BADGE[sub]
-    page = member.get(d["ticker"])
-    for stem, label, cls in THEME_PAGES:
-        if stem == page:
-            if sub:
-                rep.warn(f"{d['ticker']}: sub_theme {sub!r} has no badge mapping, "
-                         f"using {label!r} (add it to SUBTHEME_BADGE)")
-            return label, cls
-    rep.warn(f"{d['ticker']}: no badge mapping and no gist on any theme page")
-    return d.get("theme") or d.get("sector") or "—", "badge-tech"
-
-
 def esc_money(s: str) -> str:
     """Escape $ for markdown the way the existing pages do."""
     return re.sub(r"(?<!\\)\$", r"\\$", s)
@@ -288,98 +206,17 @@ def gen_tickers_json(data: dict[str, dict], member: dict[str, str], rep: Reporte
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
-def table_row(d: dict, member: dict[str, str], rep: Reporter, with_theme: bool) -> str:
+def table_row(d: dict, rep: Reporter) -> str:
     t = d["ticker"]
     cells = [f'<tv-ticker-tag symbol="{tv_symbol(d, rep)}" hide-background></tv-ticker-tag>',
-             d.get("company", "")]
-    if with_theme:
-        label, cls = badge(d, member, rep)
-        cells.append(f'<span class="badge {cls}">{label}</span>')
-    cells += [rating_span(d.get("rating", ""), rep, t),
-              d.get("last_updated", ""),
-              f"[:material-file-document: Read]({'deep-dives/' if with_theme else ''}{t}.md)"]
+             d.get("company", ""),
+             rating_span(d.get("rating", ""), rep, t),
+             d.get("last_updated", ""),
+             f"[:material-file-document: Read]({t}.md)"]
     return "| " + " | ".join(cells) + " |"
 
 
-def gen_master_table(data: dict[str, dict], member: dict[str, str], rep: Reporter) -> str:
-    page_order = {stem: i for i, (stem, _, _) in enumerate(THEME_PAGES)}
-
-    def key(t: str) -> tuple:
-        d = data[t]
-        return (page_order.get(member.get(t), len(page_order)),
-                d.get("sub_theme") or "", t)
-
-    lines = ["| Ticker | Company | Theme | Rating | Last Updated | Full DD |",
-             "|--------|---------|-------|--------|--------------|---------|"]
-    lines += [table_row(data[t], member, rep, with_theme=True) for t in sorted(data, key=key)]
-    return "\n".join(lines)
-
-
-def prices_section_name(t: str, data: dict, member: dict, rep: Reporter) -> str:
-    """Section label for the live-prices widget: ``Page — Badge``.
-
-    Collapses to just the page label when the badge is the same, so we don't
-    emit redundant names like ``Defense — Defense``.
-    """
-    d = data[t]
-    stem = member.get(t)
-    page_label = next((label for s, label, _ in THEME_PAGES if s == stem), None) \
-        or d.get("theme") or "Other"
-    badge_label = badge(d, member, rep)[0]
-    return page_label if badge_label == page_label else f"{page_label} — {badge_label}"
-
-
-def gen_prices_widget(data: dict[str, dict], member: dict[str, str], rep: Reporter) -> str:
-    """Build the ``<tv-market-data>`` element listing every ticker.
-
-    Every ticker with a ``docs/api/{T}.json`` file is included, grouped into
-    sections by its theme page and badge, ordered like the master table.
-    """
-    page_order = {stem: i for i, (stem, _, _) in enumerate(THEME_PAGES)}
-    info = {t: (prices_section_name(t, data, member, rep), tv_symbol(data[t], rep))
-            for t in data}
-
-    def key(t: str) -> tuple:
-        return (page_order.get(member.get(t), len(page_order)), info[t][0], t)
-
-    sections: list[dict] = []
-    for t in sorted(data, key=key):
-        name, sym = info[t]
-        if not sections or sections[-1]["sectionName"] != name:
-            sections.append({"sectionName": name, "symbols": []})
-        sections[-1]["symbols"].append(sym)
-
-    body = json.dumps(sections, separators=(",", ":"), ensure_ascii=False)
-    return f"<tv-market-data symbol-sectors='{body}'></tv-market-data>"
-
-
-def splice_generated(text: str, name: str, body: str, locate: re.Pattern, path: Path) -> str:
-    begin, end = BEGIN.format(name=name), END.format(name=name)
-    block = f"{begin}\n{body}\n{end}"
-    marked = re.compile(re.escape(begin) + r".*?" + re.escape(end), re.S)
-    if marked.search(text):
-        return marked.sub(lambda _: block, text)
-    m = locate.search(text)
-    if not m:
-        sys.exit(f"error: cannot find where to place generated block {name!r} in {path}")
-    # adopt: replace the existing contiguous table starting at the located header
-    start = m.start()
-    tail = text[start:]
-    stop = re.search(r"\n(?!\|)", tail)
-    end_idx = start + (stop.start() if stop else len(tail))
-    return text[:start] + block + text[end_idx:]
-
-
-def gen_table_md(data: dict, member: dict, rep: Reporter) -> str:
-    text = TABLE_MD.read_text(encoding="utf-8")
-    text = splice_generated(text, "all-stocks-table", gen_master_table(data, member, rep),
-                            SUMMARY_HEADER_RE, TABLE_MD)
-    text = splice_generated(text, "prices-widget", gen_prices_widget(data, member, rep),
-                            PRICES_WIDGET_RE, TABLE_MD)
-    return text
-
-
-def regen_theme_page(page: Path, data: dict, member: dict, rep: Reporter) -> str:
+def regen_theme_page(page: Path, data: dict, rep: Reporter) -> str:
     """Rewrite mechanical parts of a thematic page, preserving prose/membership."""
     lines = page.read_text(encoding="utf-8").split("\n")
     current_gist: str | None = None
@@ -389,7 +226,7 @@ def regen_theme_page(page: Path, data: dict, member: dict, rep: Reporter) -> str
         if line.startswith("|") and row:
             t = row.group(1)
             if t in data:
-                line = table_row(data[t], member, rep, with_theme=False)
+                line = table_row(data[t], rep)
             else:
                 rep.warn(f"{page.name}: table row for {t} kept as-is (no docs/api/{t}.json)")
         elif (m := GIST_HEADER_RE.match(line)):
@@ -433,15 +270,14 @@ def build(rep: Reporter) -> None:
 
     for t in sorted(set(data) - set(member)):
         rep.warn(f"{t}: docs/api/{t}.json exists but no gist on any theme page — "
-                 f"listed in tickers.json/table.md without a theme home")
+                 f"listed in tickers.json without a theme home")
     for t in sorted(set(member) - set(data)):
         rep.warn(f"{t}: gist on {member[t]}.md but no docs/api/{t}.json — "
                  f"excluded from tickers.json until the JSON exists")
 
     rep.propose(API_DIR / "tickers.json", gen_tickers_json(data, member, rep))
-    rep.propose(TABLE_MD, gen_table_md(data, member, rep))
     for page in theme_pages():
-        rep.propose(page, regen_theme_page(page, data, member, rep))
+        rep.propose(page, regen_theme_page(page, data, rep))
 
     n_themes = sum(1 for stem, _, _ in THEME_PAGES
                    if any(member.get(t) == stem for t in member))

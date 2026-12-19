@@ -15,7 +15,6 @@ Collaborative stock deep-dive research built with [Zensical](https://zensical.or
 │   └── README.md                  # MCP install & usage guide
 ├── docs/
 │   ├── index.md                   # Homepage
-│   ├── table.md                   # Master summary table (ALL tickers)
 │   ├── api-docs.md                # API reference page
 │   ├── llms.txt                   # LLM-readable site summary
 │   ├── stylesheets/extra.css      # Custom styling
@@ -54,7 +53,6 @@ Collaborative stock deep-dive research built with [Zensical](https://zensical.or
 ## How It Works
 
 - **Homepage** → overview and links
-- **All tab** → master summary table across all themes (`docs/table.md`)
 - **Theme tabs** → theme-specific table + gist paragraphs (with sub-theme sections)
 - **Full DDs** → dedicated pages, linked from theme gists (not in nav)
 - **JSON API** → `/api/` endpoints for agents (schema at `/api/schema.json`)
@@ -65,10 +63,9 @@ Collaborative stock deep-dive research built with [Zensical](https://zensical.or
 1. Add `docs/deep-dives/{TICKER}.md` (full DD — use `.templates/TEMPLATE-deep-dive.md`)
 2. Add `docs/api/{TICKER}.json` (use `.templates/TEMPLATE-api.json`)
 3. Add gist + table row to the correct **consolidated** thematic page (see `.templates/BOT-PROMPT.md` for sector mapping)
-4. Add table row to `docs/table.md`
-5. Update `docs/api/tickers.json`
-6. Run validation: `python3 helpers/validate_deep_dive.py docs/deep-dives/{TICKER}.md`
-7. Push to `master`
+4. Update `docs/api/tickers.json`
+5. Run validation: `python3 helpers/validate_deep_dive.py docs/deep-dives/{TICKER}.md`
+6. Push to `master`
 
 ## Local Dev
 

@@ -16,7 +16,6 @@ extra_javascript = [
 # longer overflows with a dozen crowded tabs.
 nav = [
   { "Home" = "index.md" },
-  { "All Stocks" = "table.md" },
   { "Themes" = [
     { "AI Buildout" = "deep-dives/AI_buildout.md" },
     { "Software & Cybersecurity" = "deep-dives/software.md" },
