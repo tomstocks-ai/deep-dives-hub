@@ -21,6 +21,7 @@ title: Fintech & Digital Payments
 | <tv-ticker-tag symbol="NASDAQ:SOFI" hide-background></tv-ticker-tag> | SoFi Technologies, Inc. | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-06-28 | [:material-file-document: Read](SOFI.md) |
 | <tv-ticker-tag symbol="NASDAQ:MSTR" hide-background></tv-ticker-tag> | Strategy Inc | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-07-04 | [:material-file-document: Read](MSTR.md) |
 | <tv-ticker-tag symbol="NASDAQ:MARA" hide-background></tv-ticker-tag> | MARA Holdings, Inc. | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-07-04 | [:material-file-document: Read](MARA.md) |
+| <tv-ticker-tag symbol="NASDAQ:DOMH" hide-background></tv-ticker-tag> | Dominari Holdings Inc. | <span class="rating-spec">SPECULATIVE</span> | 2026-12-19 | [:material-file-document: Read](DOMH.md) |
 | <tv-ticker-tag symbol="NYSE:RY" hide-background></tv-ticker-tag> | Royal Bank of Canada | <span class="rating-hold">HOLD</span> | 2026-07-13 | [:material-file-document: Read](RY.md) |
 | <tv-ticker-tag symbol="NASDAQ:IREN" hide-background></tv-ticker-tag> | Iris Energy Limited | <span class="rating-spec-buy">SPEC. BUY</span> | 2026-07-07 | [:material-file-document: Read](IREN.md) |
 | <tv-ticker-tag symbol="NYSE:V" hide-background></tv-ticker-tag> | Visa Inc. | <span class="rating-buy">BUY</span> | 2026-07-29 | [:material-file-document: Read](V.md) |
@@ -176,6 +177,16 @@ SoFi is a digital personal finance platform with three segments: lending (studen
 ---
 
 ### Banking / Diversified Financials
+
+**DOMH — Dominari Holdings Inc. · <span class="rating-spec">SPECULATIVE</span>**
+
+Dominari Holdings is a Trump-family-linked micro-cap financial holding company (Don Jr. and Eric Trump each own ~6–7%) built around the Dominari Securities broker-dealer. The FY2025 blowout (+487% revenue to \$123.1M, driven by the American Bitcoin Corp. monetization) has unwound: 9M 2026 revenue fell 30% to \$69.0M with a \$64.7M net loss, and the stock is down 67% to \$0.82 (~\$20M cap — below the \$22.4M book value, near the \$24M cash balance). The core Financial segment is profitable (+\$12.7M 9M segment income), a \$5M buyback is underway, and two 2026 special dividends were paid from asset sales. It trades as a crypto/Trump-trade proxy with heavy legal/reputational overhangs — suitable only for highly risk-tolerant capital.
+
+**Bull:** \$1.60–\$2.00 · **Base:** \$0.90–\$1.30 · **Bear:** \$0.40–\$0.55
+
+[:material-arrow-right: Full Deep Dive](DOMH.md)
+
+---
 
 **RY — Royal Bank of Canada · <span class="rating-hold">HOLD</span>**
 

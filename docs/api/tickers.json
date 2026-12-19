@@ -1,8 +1,8 @@
 {
   "$schema": "/api/schema.json",
   "api_version": "1",
-  "last_updated": "2026-12-02",
-  "count": 171,
+  "last_updated": "2026-12-19",
+  "count": 172,
   "tickers": [
     {
       "ticker": "000660",
@@ -768,6 +768,21 @@
       "theme": "AI Buildout",
       "sub_theme": "Data Center Infrastructure",
       "price_date": "2026-08-07"
+    },
+    {
+      "ticker": "DOMH",
+      "company": "Dominari Holdings Inc.",
+      "sector": "Financial Services",
+      "industry": "Capital Markets",
+      "rating": "SPECULATIVE",
+      "price": 0.82,
+      "market_cap": "$20M",
+      "last_updated": "2026-12-19",
+      "deep_dive_url": "/deep-dives/DOMH/",
+      "api_url": "/api/DOMH.json",
+      "theme": "Fintech & Digital Payments",
+      "sub_theme": "Banking / Diversified Financials",
+      "price_date": "2026-12-18"
     },
     {
       "ticker": "EOSE",

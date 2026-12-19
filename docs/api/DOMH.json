@@ -1,0 +1,79 @@
+{
+  "ticker": "DOMH",
+  "company": "Dominari Holdings Inc.",
+  "sector": "Financial Services",
+  "theme": "Fintech & Digital Payments",
+  "sub_theme": "Banking / Diversified Financials",
+  "industry": "Capital Markets",
+  "exchange": "NASDAQ",
+  "price": 0.82,
+  "price_date": "2026-12-18",
+  "market_cap": "$20M",
+  "rating": "SPECULATIVE",
+  "last_updated": "2026-12-19",
+  "thesis": "Dominari Holdings is a Trump-family-linked micro-cap financial holding company (Donald Trump Jr. and Eric Trump each hold roughly 6-7% and joined the advisory board in February 2025) built around the Dominari Securities broker-dealer, wealth management, investment banking, and asset management subsidiaries. FY2025 revenue exploded to $123.1M with profits dominated by the monetization of its American Bitcoin Corp. stake, but the 2026 crypto unwind and slower deal flow hit hard: 9M 2026 revenue fell 30% to $69.0M and the net loss to common stockholders was $64.7M. The core Dominari Financial segment is profitable ($12.7M segment net income over 9M 2026), recurring revenue is ramping (ARR $3.6M, +341%), and a $5M buyback is shrinking the share count. At $0.82 the ~$20M market cap sits below the $22.4M book value, with $24M of cash. This is a news-driven, crypto-beta, Trump-trade micro-cap with heavy legal/reputational overhangs — suitable only for highly risk-tolerant capital.",
+  "financials": {
+    "fiscal_year": "FY2025 (Q3 2026 latest)",
+    "revenue": "$123.1M FY2025 (+487%); $69.0M 9M 2026 (-30% y/y); $16.4M in Q3 2026 (-69% y/y)",
+    "revenue_growth": "+487% FY2025; -30% 9M 2026 as ABTC-era underwriting and carried interest faded",
+    "gross_margin": "near 100% fee-based, but 9M 2026 operating loss of $40.6M (-16% y/y) after 65% Q3 opex cuts",
+    "net_income": "-$22.4M FY2025; -$64.7M 9M 2026 to common (includes $14.6M tax provision) vs +$109.3M 9M 2025 ABTC-inflated; -$1.9M in Q3 2026, narrowed 65% sequentially",
+    "eps_diluted": "-$0.08 in Q3 2026 vs +$7.27 in Q3 2025",
+    "cash": "$24.0M cash, $2.6M marketable securities, $4.8M securities owned, $9.8M long-term investments at 2026-09-30; equity $22.4M; working capital $14.5M",
+    "fcf": "negative at holdco level; Dominari Financial segment net income +$1.8M in Q3 and +$12.7M 9M 2026"
+  },
+  "bull_case": {
+    "target": "$1.60–$2.00",
+    "drivers": [
+      "Dominari Financial segment sustains $12-15M annual segment profitability and the consolidated operating loss narrows toward break-even in FY2027",
+      "Recurring management-services ARR keeps compounding (already $3.6M annual run-rate, +341% y/y), reducing dependence on lumpy underwriting fees",
+      "$5M buyback completes and is extended on a ~24M share base, while warrant overhang from the August 2026 inducement is absorbed",
+      "Trump-trade sentiment and the crypto complex (BTC, ABTC, DJT, HUT) recover, and Dominari's deal pipeline — it is now an approved NYSE IPO lead underwriter and facilitated the Trump sons' $14M Prometheus (Bezos AI) placement — re-rates the story",
+      "Another special dividend from residual asset monetization (as in Jan 2026 $0.44/sh and May 2026 $0.31/sh) resumes, and the stock re-rates to ~1.7-2.0x book"
+    ]
+  },
+  "base_case": {
+    "target": "$0.90–$1.30",
+    "assumptions": "FY2026 revenue lands around $90-95M with the core financial business profitable but holdco costs, stock compensation, and the tax provision keeping consolidated GAAP results near break-even to negative. Buybacks and modest deal-flow recovery slowly shrink the float. The stock oscillates with crypto prices and Trump-related headlines roughly between book value ($0.94/sh) and ~1.4x book, with no analyst coverage to anchor valuation."
+  },
+  "bear_case": {
+    "target": "$0.40–$0.55",
+    "risks": [
+      "Crypto slump persists (BTC ~$64K in Nov 2026 dragged DOMH to a $0.71 low); the stock trades as part of the Trump/crypto basket and de-rates further with it",
+      "Underwriting and commission revenue stay depressed in a weak micro-cap issuance market, reversing the Q3 sequential loss improvement",
+      "Warrant inducement, convertible instruments, and stock compensation keep diluting the ~23.9M share base despite buybacks",
+      "Ongoing media/DOJ-adjacent scrutiny of Trump-linked ventures (Bloomberg American Ventures report; Powerus-affiliated executives named in a DOJ fraud case) impairs the franchise or scares away deal flow",
+      "Special dividends never resume, cash drifts lower from holdco burn, and strong-sell rating pressure plus illiquidity force a break of the November low"
+    ]
+  },
+  "catalysts": [
+    {
+      "date": "Q4/FY2026 earnings - March 2027",
+      "iso_date": "2027-03",
+      "event": "FY2026 10-K: whether Dominari Financial's segment profitability ($12.7M 9M 2026) narrows the consolidated loss and stabilizes cash"
+    },
+    {
+      "date": "Through H1 2027",
+      "iso_date": "2027-03",
+      "event": "Completion of the $5M buyback (1.9M+ shares / ~$3.4M repurchased as of Nov 2026) and any expansion or new special dividend"
+    },
+    {
+      "date": "Ongoing",
+      "iso_date": null,
+      "event": "Trump-linked news flow: American Ventures fund activity, NYSE IPO pipeline wins for Dominari Securities, crypto-complex beta (ABTC/DJT/HUT)"
+    },
+    {
+      "date": "2027",
+      "iso_date": "2027-06",
+      "event": "Drone/defense milestones from the Powerus-Tandem/Aureus Greenway (AGH) merger Dominari helped structure, and Powerus contract updates"
+    }
+  ],
+  "key_risks": [
+    "Micro-cap with ~23.9M shares outstanding, ~$20M market cap, thin volume and no options market; -67% since the August deep dive with a $0.71 low on 2026-11-16",
+    "Price behaves as a Trump-trade/crypto proxy: Q3 2025's $125M net income was almost entirely ABTC mark-ups, and the 2026 unwind produced a $64.7M 9M loss",
+    "Reputational/legal overhang: Bloomberg reporting on the Trump sons' American Ventures micro-cap fund, Powerus-affiliated executives linked to a DOJ fraud case, and alleged stock-fraud coverage",
+    "Dilution: August 2026 warrant inducement ($3.3M raised), preferred/warrant overhang; share count rose from 16.0M (Nov 2025) to 24.2M (Aug 2026) before buybacks",
+    "Revenue is lumpy and cyclical - Q3 2026 underwriting fell $25.7M y/y on fewer deal closings; recurring ARR is still only ~$3.6M",
+    "Special dividends (Jan 2026 ~$0.44/sh, May 2026 ~$0.31/sh) were funded by asset sales, not earnings, and have stopped since May 2026"
+  ]
+}
