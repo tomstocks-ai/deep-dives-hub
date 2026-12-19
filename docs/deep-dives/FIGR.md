@@ -12,33 +12,40 @@ hide:
 
 # FIGR — Figure Technology Solutions
 
-<div class="tradingview-widget-container" style="height:100%;min-height:480px">
-  <div id="tradingview_78590"></div>
-  <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
-</div>
-
-<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-<script type="text/javascript">
-new TradingView.Widget(
+<div class="tradingview-widget-container">
+  <div class="tradingview-widget-container__widget"></div>
+  <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/NASDAQ-FIGR/" rel="noopener nofollow" target="_blank"><span class="blue-text">FIGR stock chart</span></a><span class="trademark"> by TradingView</span></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
   {
-    "width": "100%",
-    "height": 550,
-    "symbol": "NASDAQ:FIGR",
-    "interval": "D",
-    "timezone": "Etc/UTC",
-    "theme": "dark",
-    "style": "1",
-    "locale": "en",
-    "enable_publishing": false,
-    "backgroundColor": "rgba(11,17,23,1)",
-    "gridColor": "rgba(43,58,75,1)",
     "allow_symbol_change": true,
-    "watchlist": [],
     "calendar": false,
-    "support_host": "https://www.tradingview.com"
+    "details": false,
+    "hide_side_toolbar": true,
+    "hide_top_toolbar": false,
+    "hide_legend": false,
+    "hide_volume": false,
+    "hotlist": false,
+    "interval": "D",
+    "locale": "en",
+    "save_image": true,
+    "style": "1",
+    "symbol": "NASDAQ:FIGR",
+    "theme": "dark",
+    "timezone": "Etc/UTC",
+    "backgroundColor": "#0F0F0F",
+    "gridColor": "rgba(242, 242, 242, 0.06)",
+    "watchlist": [],
+    "withdateranges": false,
+    "compareSymbols": [],
+    "studies": [
+      "STD;RSI",
+      "STD;EMA"
+    ],
+    "autosize": true,
+    "height": 500
   }
-);
-</script>
+  </script>
+</div>
 
 **Figure Technology Solutions** delivered a record Q3 2026 on every operating line — \$5.8B of marketplace volume (+135% y/y, +107% excluding Kiavi), \$287M of net revenue (+84%), \$164M of adjusted EBITDA (+91%) at a 57.7% margin, and \$89M of GAAP net income — and yet the stock trades at \$27.61 (2026-12-01 close), roughly 65% below its January 2026 high of \$78.00. The reason is in one number: **gross take rate fell to 3.9% from 5.2%, and Q4 2026 is guided to 3.1%–3.4%**. Volume is compounding far faster than the revenue it produces, and the market has stopped paying for volume. What has changed since the last update is the shape of the business: the \$590M Kiavi acquisition closed on 2026-09-01 and contributed \$677M of Q3 volume, lifting the partner network from 489 to 894 (612 excluding Kiavi) and adding first-lien residential mortgage, RTL and DSCR product lines to a book that was overwhelmingly second-lien HELOC. Management now guides to \$18M–\$23M of incremental quarterly adjusted expenses from Kiavi with \$30M of \$35M run-rate synergies already actioned, which is the mechanism by which margin is meant to re-expand in 2027. With the November 2026 low of \$19.54 behind it, the December 1 buyback expansion to \$400M (~7% of market cap) in play, and consensus at \$44.91, the setup is attractive but the re-rating has moved off the volume line and onto the margin line.
 
