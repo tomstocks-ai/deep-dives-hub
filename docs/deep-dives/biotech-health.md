@@ -4,7 +4,6 @@ title: Biotechnology & Health Technology
 <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tag.js"></script>
 
 <div class="back-nav" markdown>
-[:material-table: Back to Tables](../table.md){ .back-btn }
 [:material-home: Back to Home](../index.md){ .back-btn }
 </div>
 

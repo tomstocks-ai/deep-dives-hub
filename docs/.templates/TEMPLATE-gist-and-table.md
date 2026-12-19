@@ -1,22 +1,15 @@
 # Gist & Table Row Template
 #
-# This template produces TWO snippets you need to paste:
-#   1. A table row     → into docs/table.md AND docs/deep-dives/{theme}.md
-#   2. A gist entry    → into docs/deep-dives/{theme}.md only
+# This template produces TWO snippets you need to paste, both into
+# docs/deep-dives/{theme}.md:
+#   1. A table row     → into the relevant ## section's summary table
+#   2. A gist entry    → into the relevant ## section, below its last "---"
 #
 # NOTE: The TradingView ticker widget shows live prices, so we no longer need a Price column.
 #
 # ─────────────────────────────────────────────
 
-## ① TABLE ROW — for docs/table.md
-#
-# Paste this row into the All Stocks table in table.md.
-# Note: the link path from table.md is deep-dives/{TICKER}.md
-
-| <tv-ticker-tag symbol="{EXCHANGE}:{TICKER}" hide-background></tv-ticker-tag> | {COMPANY_NAME} | <span class="badge badge-{BADGE_CLASS}">{THEME_LABEL}</span> | <span class="rating-{RATING_CLASS}">{RATING_TEXT}</span> | {DATE} | [:material-file-document: Read](deep-dives/{TICKER}.md) |
-
-
-## ② TABLE ROW — for docs/deep-dives/{theme}.md
+## ① TABLE ROW — for docs/deep-dives/{theme}.md
 #
 # Paste this row into the relevant ## section's table in the thematic page.
 # Note: the link path from theme page is just {TICKER}.md (same directory)
@@ -24,7 +17,7 @@
 | <tv-ticker-tag symbol="{EXCHANGE}:{TICKER}" hide-background></tv-ticker-tag> | {COMPANY_NAME} | <span class="rating-{RATING_CLASS}">{RATING_TEXT}</span> | {DATE} | [:material-file-document: Read]({TICKER}.md) |
 
 
-## ③ GIST ENTRY — for docs/deep-dives/{theme}.md
+## ② GIST ENTRY — for docs/deep-dives/{theme}.md
 #
 # Paste this below the last "---" separator in the relevant section.
 # If the ticker belongs to a sub-theme, place it under the relevant ### heading.

@@ -16,7 +16,6 @@ This repo is a collaborative stock research site built with [Zensical](https://z
 | `docs/api/schema.json` | JSON Schema for both `tickers.json` and individual ticker files |
 | `docs/deep-dives/{TICKER}.md` | Full deep dive markdown page (hidden from nav) |
 | `docs/deep-dives/{theme}.md` | Thematic index pages (AI_buildout, energy, software, etc.) |
-| `docs/table.md` | Master summary table across all tickers |
 | `docs/.templates/BOT-PROMPT.md` | Full instructions for generating a new deep dive |
 | `helpers/validate_deep_dive.py` | Validation script for deep dive markdown + JSON |
 
@@ -34,7 +33,6 @@ Then run:
 ```bash
 python3 helpers/build_derived.py                                    # regenerates:
 #   docs/api/tickers.json        (master index — never edit by hand)
-#   docs/table.md                (All Stocks table — never edit by hand)
 #   thematic page mechanics      (table-row cells, gist rating span, Bull/Base/Bear line)
 #   ticker/theme counters        (docs/index.md, docs/api-docs.md)
 python3 helpers/validate_deep_dive.py docs/deep-dives/{TICKER}.md   # deep-dive lint

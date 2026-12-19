@@ -38,8 +38,7 @@ See the [API Reference](api-docs.md) for details, usage examples, and MCP server
 2. Add a Markdown deep dive at `docs/deep-dives/<TICKER>.md`
 3. Add the corresponding JSON at `docs/api/<TICKER>.json`
 4. Add the gist & table row to the thematic page (`docs/deep-dives/<theme>.md`)
-5. Add the table row to `docs/table.md`
-6. Update `docs/api/tickers.json`
-7. Run `python3 helpers/validate_deep_dive.py docs/deep-dives/<TICKER>.md`
-8. Open a PR — the site redeploys automatically on merge to `master`
+5. Update `docs/api/tickers.json`
+6. Run `python3 helpers/validate_deep_dive.py docs/deep-dives/<TICKER>.md`
+7. Open a PR — the site redeploys automatically on merge to `master`
 

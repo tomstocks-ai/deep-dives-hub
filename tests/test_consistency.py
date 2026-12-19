@@ -85,7 +85,7 @@ def test_deep_dive_has_json(md: Path) -> None:
         pytest.xfail(f"create docs/api/{md.stem}.json — ticker is invisible to the API")
     assert (API_DIR / f"{md.stem}.json").exists(), (
         f"docs/deep-dives/{md.name} has no docs/api/{md.stem}.json — "
-        f"the ticker will 404 for agents and be dropped from tickers.json/table.md"
+        f"the ticker will 404 for agents and be dropped from tickers.json"
     )
 
 
@@ -132,7 +132,7 @@ def test_exchange_mappable(f: Path) -> None:
 
 
 def test_derived_files_fresh() -> None:
-    """tickers.json, table.md, theme-page rows/gist trailers, and counters
+    """tickers.json, theme-page rows/gist trailers, and counters
     must match what build_derived.py generates from the ticker JSONs."""
     rep = build_derived.Reporter()
     build_derived.build(rep)

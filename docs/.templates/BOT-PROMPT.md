@@ -25,7 +25,6 @@ Site: `https://tomstocks-ai.github.io/deep-dives-hub/` · API base: `https://tom
 ```
 docs/
 ├── index.md                   # Homepage (ticker/theme counters are generated)
-├── table.md                   # Master summary table — GENERATED, never edit
 ├── api-docs.md                # API documentation (counters are generated)
 ├── deep-dives/
 │   ├── AI_buildout.md         # Consolidated: Semiconductors, Semi Equipment, Photonics,
@@ -69,7 +68,6 @@ Then regenerate and check:
 ```bash
 python3 helpers/build_derived.py                                    # regenerates:
 #   docs/api/tickers.json        (master index — never edit by hand)
-#   docs/table.md                (All Stocks table — never edit by hand)
 #   thematic page mechanics      (table-row cells, gist rating span, Bull/Base/Bear line)
 #   ticker/theme counters        (docs/index.md, docs/api-docs.md)
 python3 helpers/validate_deep_dive.py docs/deep-dives/{TICKER}.md   # deep-dive lint
@@ -79,9 +77,8 @@ pytest tests/test_consistency.py -q                                 # cross-arti
 Rules that follow from this design:
 
 - **Never** hand-edit content between `<!-- BEGIN GENERATED: ... -->` /
-  `<!-- END GENERATED: ... -->` markers, `docs/api/tickers.json`, or the All Stocks
-  table in `docs/table.md`. CI runs `build_derived.py --check` and fails the PR if
-  derived files are stale.
+  `<!-- END GENERATED: ... -->` markers or `docs/api/tickers.json`. CI runs
+  `build_derived.py --check` and fails the PR if derived files are stale.
 - **Theme membership is editorial and lives in the gist.** `build_derived.py` infers
   which theme page a ticker belongs to from the gist header
   (`**TICKER — Company · ...**`) on that page. Adding a ticker to a theme = adding
@@ -94,7 +91,7 @@ Rules that follow from this design:
   rebuild.
 - Watch `build_derived.py` warnings — they catch unknown exchanges, missing
   `theme`/`sub_theme`, non-canonical ratings, and gist/JSON mismatches.
-- If you ever find yourself editing `table.md` or `tickers.json` directly: stop,
+- If you ever find yourself editing `tickers.json` directly: stop,
   you're doing it wrong — run `build_derived.py`.
 
 ## Sector Identification — Which Theme Page
@@ -393,7 +390,7 @@ Before committing:
 
 - Do not commit incrementally — one commit after all artifacts and regeneration.
 - Do not push to `main` — always a feature branch.
-- Do not hand-edit `docs/table.md`, `docs/api/tickers.json`, or anything between
+- Do not hand-edit `docs/api/tickers.json` or anything between
   GENERATED markers — CI will fail the PR.
 - Do not skip `build_derived.py` after editing a ticker JSON — CI runs `--check`.
 - Do not invent rating values or badge classes — canonical six ratings only.
